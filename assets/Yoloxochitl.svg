@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0" in="noise" result="softNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="#FFFFFF"/>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 355 L200 245" fill="none" stroke="#576B20" stroke-width="9"/>
+    <!-- Hojas grandes -->
+    <path d="M200 285 C135 280 96 245 92 204 C132 198 175 222 200 255 Z" fill="#576B20" stroke="#3C3E05" stroke-width="4"/>
+    <path d="M200 285 C265 280 304 245 308 204 C268 198 225 222 200 255 Z" fill="#709734" stroke="#3C3E05" stroke-width="4"/>
+    <!-- Flor de corazón carnosa -->
+    <path d="M200 248 C140 225 122 152 152 104 C172 82 194 96 200 112 C206 96 228 82 248 104 C278 152 260 225 200 248 Z" fill="#FDF7E0" stroke="#A16B2B" stroke-width="4.5"/>
+    <path d="M200 242 C168 220 162 162 182 118 C192 105 208 105 218 118 C238 162 232 220 200 242 Z" fill="#FFF3CE" stroke="#A16B2B" stroke-width="3.5"/>
+    <path d="M180 236 C192 246 208 246 220 236 C210 218 190 218 180 236 Z" fill="#E8A590" opacity="0.6"/>
+  </g>
+</svg>

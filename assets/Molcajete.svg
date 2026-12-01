@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0" in="noise" result="softNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="#FFFFFF"/>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tejolote (mano de piedra) -->
+    <path d="M235 82 C252 72 272 86 265 106 L232 162 L195 148 L226 92 Z" fill="#8D847C" stroke="#3B2F28" stroke-width="5"/>
+    <!-- Cuerpo del Molcajete -->
+    <path d="M72 152 C72 252 126 300 200 300 C274 300 328 252 328 152 Z" fill="#7A726B" stroke="#3B2F28" stroke-width="5.5"/>
+    <!-- Patas volcánicas -->
+    <path d="M112 278 L104 330 C104 342 134 344 138 328 L146 290 Z" fill="#635B55" stroke="#3B2F28" stroke-width="5"/>
+    <path d="M288 278 L296 330 C296 342 266 344 262 328 L254 290 Z" fill="#635B55" stroke="#3B2F28" stroke-width="5"/>
+    <path d="M185 296 L185 338 C185 348 215 348 215 338 L215 296 Z" fill="#524B46" stroke="#3B2F28" stroke-width="5"/>
+    <!-- Boca interior del molcajete -->
+    <ellipse cx="200" cy="152" rx="128" ry="42" fill="#9E958D" stroke="#3B2F28" stroke-width="5.5"/>
+    <ellipse cx="200" cy="156" rx="108" ry="30" fill="#5C544E" stroke="#3B2F28" stroke-width="3.5"/>
+    <!-- Textura porosa de piedra volcánica -->
+    <g fill="#3B2F28" opacity="0.35">
+      <circle cx="135" cy="215" r="3"/>
+      <circle cx="165" cy="240" r="2.5"/>
+      <circle cx="215" cy="235" r="3.5"/>
+      <circle cx="255" cy="218" r="2.5"/>
+      <circle cx="185" cy="265" r="3"/>
+      <circle cx="235" cy="260" r="3"/>
+    </g>
+  </g>
+</svg>

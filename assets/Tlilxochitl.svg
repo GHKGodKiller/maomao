@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0" in="noise" result="softNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="#FFFFFF"/>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vainas oscuras de vainilla -->
+    <path d="M222 190 C248 235 256 298 240 346" fill="none" stroke="#3B2F28" stroke-width="14"/>
+    <path d="M222 190 C248 235 256 298 240 346" fill="none" stroke="#56391D" stroke-width="8"/>
+    <path d="M204 195 C222 242 224 295 206 340" fill="none" stroke="#3B2F28" stroke-width="13"/>
+    <path d="M204 195 C222 242 224 295 206 340" fill="none" stroke="#6E5D4F" stroke-width="7"/>
+    <!-- Hoja carnosa -->
+    <path d="M190 220 C130 228 96 198 92 162 C132 155 168 178 190 205 Z" fill="#709734" stroke="#3D510C" stroke-width="4"/>
+    <!-- Orquídea amarillo-crema -->
+    <g stroke="#A16B2B" stroke-width="3.5">
+      <path d="M196 142 L138 110 L152 94 L198 134 Z" fill="#FDF7E0"/>
+      <path d="M202 142 L262 112 L248 95 L200 134 Z" fill="#FDF7E0"/>
+      <path d="M199 138 L192 72 L208 72 L201 138 Z" fill="#FFF3CE"/>
+      <ellipse cx="200" cy="148" rx="22" ry="18" fill="#FFCE00"/>
+      <circle cx="200" cy="148" r="8" fill="#D9A441"/>
+    </g>
+  </g>
+</svg>

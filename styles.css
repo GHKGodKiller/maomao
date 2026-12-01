@@ -1,0 +1,1369 @@
+/* ==========================================================================
+   Xochitlalli — Boticaria Mesoamericana
+   Sistema de diseño diegético, Mobile-First y accesible (WCAG >= 4.5:1)
+   Paleta basada en docs/GuiaDeArte.md
+   ========================================================================== */
+
+:root {
+  /* Colores principales (Pergamino, Terracota, Añil, Salvia) */
+  --color-bg: #FAF5E8;
+  --color-bg-alt: #EFE6D5;
+  --color-surface: #FFFDF7;
+  --color-text: #3B2F28;
+  --color-text-muted: #6E5D4F;
+  --color-primary: #A65E46;
+  --color-primary-hover: #8C4A32;
+  --color-accent-cool: #3B6E8C;
+  --color-accent-herb: #5A8F9E;
+  --color-accent-gold: #D9A441;
+  --color-accent-plum: #7B4B6A;
+  --color-border: #DDD4BE;
+  --color-warning-bg: #FCEEE6;
+  --color-warning-border: #9D2504;
+
+  /* Tipografía */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Escala modular 1.25 (Major Third) */
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.6rem;
+
+  /* Espaciado */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 5rem;
+
+  /* Bordes y sombras */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --shadow-sm: 0 2px 6px rgba(59, 47, 40, 0.08);
+  --shadow-md: 0 8px 20px rgba(59, 47, 40, 0.12);
+  --shadow-plaque: 0 10px 28px rgba(59, 47, 40, 0.18);
+}
+
+/* Reset mínimo */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(217, 164, 65, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(90, 143, 158, 0.06) 0%, transparent 50%);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-sm);
+}
+
+/* Skip link accesible */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-sm);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  z-index: 1000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+/* Focus visible global */
+:focus-visible {
+  outline: 3px solid var(--color-accent-cool);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Encabezado y Navegación (Flexbox Mobile-First)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(250, 245, 232, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0.75rem;
+  gap: var(--space-xs);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.brand-emblem {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #FAF5E8;
+  font-size: 1.2rem;
+  border: 2px solid var(--color-accent-gold);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-script {
+  font-family: var(--font-script);
+  font-size: 1.15rem;
+  color: var(--color-primary);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-text);
+  transition: transform 0.25s ease;
+}
+
+.nav-links {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  list-style: none;
+  gap: 0.25rem;
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--color-border);
+}
+
+.nav-links.nav-open {
+  display: flex;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: var(--color-bg-alt);
+  color: var(--color-primary-hover);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Hero Diegético (Cartela de Botica y Ornamentos)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-xl);
+  background:
+    radial-gradient(circle at top center, rgba(255, 174, 2, 0.14), transparent 60%),
+    linear-gradient(180deg, #EFE6D5 0%, #FAF5E8 100%);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.hero-ornament {
+  position: absolute;
+  width: 140px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.hero-ornament-tl {
+  top: -10px;
+  left: -20px;
+}
+
+.hero-ornament-br {
+  bottom: -15px;
+  right: -20px;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+  animation: fade-in 0.8s ease-out;
+}
+
+.apothecary-plaque {
+  background-color: var(--color-primary);
+  color: #FAF5E8;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  max-width: 680px;
+  width: 100%;
+  border: 4px solid #3B2F28;
+  box-shadow:
+    inset 0 0 0 4px #FAF5E8,
+    inset 0 0 0 8px #5A8F9E,
+    var(--shadow-plaque);
+}
+
+.plaque-script {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: #FFF3CE;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.plaque-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: #FAF5E8;
+  text-shadow: 0 2px 0 rgba(59, 47, 40, 0.35);
+}
+
+.plaque-subtitle {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  letter-spacing: 0.14em;
+  margin-top: 0.5rem;
+  color: #FFF3CE;
+}
+
+.plaque-year {
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  padding: 0.2rem 0.75rem;
+  border-top: 1px solid rgba(250, 245, 232, 0.45);
+  color: #FDF7E0;
+}
+
+.hero-lead {
+  max-width: 640px;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+/* Botones */
+.cta-button,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-base);
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cta-button {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.cta-button:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+.cta-button:disabled,
+.btn-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cta-secondary {
+  background-color: var(--color-accent-cool);
+}
+
+.cta-secondary:hover:not(:disabled) {
+  background-color: #2c556e;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-text);
+  border-color: var(--color-text-muted);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--color-bg-alt);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Secciones Generales y Tarjetas
+   ========================================================================== */
+
+.section {
+  padding-block: var(--space-xl);
+}
+
+.section-alt {
+  background-color: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: var(--space-lg);
+}
+
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary-hover);
+  margin-bottom: 0.35rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.563rem, 3.5vw, 2.2rem);
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.section-intro {
+  color: var(--color-text-muted);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Pilares */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.feature-card {
+  text-align: center;
+}
+
+.feature-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background-color: var(--color-bg-alt);
+  border: 2px solid var(--color-accent-gold);
+  font-size: 1.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.feature-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   Herbario Digital (Filtros y Fichas Botánicas)
+   ========================================================================== */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: var(--space-lg);
+}
+
+.filter-btn {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+}
+
+.filter-btn.active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+.herbario-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.plant-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  position: relative;
+}
+
+.plant-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.plant-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 210px;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-bg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+
+.plant-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.plant-figure figcaption {
+  text-align: center;
+}
+
+.plant-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+.plant-scientific {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.plant-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+}
+
+.category-pill {
+  align-self: center;
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--color-bg-alt);
+  color: var(--color-accent-cool);
+  border: 1px solid var(--color-accent-herb);
+}
+
+.category-pill.is-risk {
+  color: var(--color-accent-plum);
+  border-color: var(--color-accent-plum);
+  background-color: #F4EAF0;
+}
+
+.plant-role {
+  font-weight: 600;
+  color: var(--color-primary-hover);
+}
+
+.add-to-mortar-btn {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-accent-cool);
+  background-color: transparent;
+  color: var(--color-accent-cool);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.add-to-mortar-btn:hover {
+  background-color: var(--color-accent-cool);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Minijuego Diegético del Molcajete + Enorme Advertencia
+   ========================================================================== */
+
+.alchemy-warning {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  background-color: var(--color-warning-bg);
+  border: 3px solid var(--color-warning-border);
+  box-shadow: inset 0 0 0 3px #FAF5E8, var(--shadow-md);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.warning-seal {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.warning-content h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: #7D1B02;
+  margin-bottom: 0.35rem;
+}
+
+.warning-content p {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.shelf-panel,
+.mortar-panel {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin-bottom: 0.25rem;
+}
+
+.panel-hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.ingredient-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.shelf-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  background-color: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.shelf-item:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-bg-alt);
+  transform: translateY(-2px);
+}
+
+.shelf-item.selected {
+  border-color: var(--color-accent-cool);
+  background-color: #E5EFF4;
+}
+
+.shelf-item img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Cuenco del Molcajete */
+.mortar-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  margin-block: var(--space-sm);
+  background: radial-gradient(circle at center, #EFE6D5 0%, #FAF5E8 75%);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 280px;
+}
+
+.mortar-stage.drag-over {
+  border-color: var(--color-accent-cool);
+  background-color: #E5EFF4;
+}
+
+.mortar-figure img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.25s ease;
+}
+
+.mortar-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 2;
+}
+
+.mortar-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 76px;
+  padding: 0.4rem;
+  background-color: var(--color-surface);
+  border: 1.5px dashed var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.mortar-slot.filled {
+  border-style: solid;
+  border-color: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mortar-slot.filled img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.mortar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.mortar-feedback {
+  margin-top: var(--space-sm);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-alt);
+  border-left: 4px solid var(--color-accent-herb);
+  font-size: var(--text-sm);
+}
+
+.mortar-feedback.is-error {
+  background-color: #F9E5E2;
+  border-left-color: #9D2504;
+  color: #6B1702;
+}
+
+.mortar-feedback.is-success {
+  background-color: #EAF4EC;
+  border-left-color: #3D510C;
+  color: #2B3B08;
+}
+
+/* Animación de Destellos (Éxito) y Descarte (Error) */
+.sparkle-layer,
+.discard-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sparkle-particle {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFCE00 0%, #FF8300 60%, transparent 100%);
+  animation: sparkle-burst 0.9s ease-out forwards;
+}
+
+.sparkle-particle.is-star {
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: radial-gradient(circle, #FDF7E0 0%, #5A8F9E 70%, transparent 100%);
+}
+
+.discard-puff {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(110, 93, 79, 0.55) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  animation: puff-fade 0.7s ease-out forwards;
+}
+
+.mortar-stage.is-grinding .mortar-figure img {
+  animation: grind-shake 0.45s ease-in-out;
+}
+
+.mortar-stage.is-discarding {
+  animation: invalid-discard 0.5s ease-in-out;
+}
+
+/* Tarjetón de Preparado Final */
+.remedy-card {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: linear-gradient(135deg, #FFFDF7 0%, #EFE6D5 100%);
+  border: 2px solid var(--color-accent-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  animation: reveal-elixir 0.5s ease-out;
+}
+
+.remedy-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.remedy-header h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-primary-hover);
+}
+
+.remedy-badge {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--color-accent-gold);
+  color: #3B2F28;
+}
+
+.remedy-badge.is-fiction {
+  background-color: #F4EAF0;
+  color: var(--color-accent-plum);
+  border: 1px solid var(--color-accent-plum);
+}
+
+.remedy-ingredients {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.remedy-disclaimer {
+  margin-top: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--color-border);
+  font-size: var(--text-xs);
+  color: #7D1B02;
+  font-weight: 600;
+}
+
+/* Códice de Preparados Descubiertos */
+.codice-section {
+  margin-top: var(--space-xl);
+}
+
+.codice-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.codice-header h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.codice-counter {
+  font-weight: 700;
+  color: var(--color-primary-hover);
+  background-color: var(--color-bg-alt);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+}
+
+.codice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.codice-entry {
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.codice-entry.is-locked {
+  background-color: var(--color-bg-alt);
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.codice-entry h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  margin-bottom: 0.25rem;
+}
+
+.codice-entry p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Tabla de Sinergias
+   ========================================================================== */
+
+.table-wrapper {
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.synergy-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+.synergy-table th,
+.synergy-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.synergy-table thead th {
+  background-color: var(--color-primary);
+  color: #FAF5E8;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.origin-tag {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background-color: #E5EFF4;
+  color: var(--color-accent-cool);
+}
+
+.origin-tag.origin-fiction {
+  background-color: #F4EAF0;
+  color: var(--color-accent-plum);
+}
+
+/* ==========================================================================
+   Acerca del Proyecto & Contacto
+   ========================================================================== */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.about-frame {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-frame img {
+  margin-inline: auto;
+  max-width: 280px;
+  mix-blend-mode: multiply;
+}
+
+.about-frame figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.about-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.563rem, 3.5vw, 2.2rem);
+  margin-bottom: 0.75rem;
+}
+
+.about-content p + p {
+  margin-top: var(--space-sm);
+}
+
+.contact-container {
+  max-width: 680px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  background-color: var(--color-surface);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.input-error {
+  border-color: #B91C1C !important;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15);
+}
+
+.error-message {
+  color: #B91C1C;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.form-status {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #2B3B08;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: #3B2F28;
+  color: #FAF5E8;
+  padding-block: var(--space-lg);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin-bottom: 0.25rem;
+}
+
+.footer-note {
+  font-size: var(--text-sm);
+  color: #EFE6D5;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: var(--space-sm);
+}
+
+.footer-links a {
+  color: #FFF3CE;
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grind-shake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-5deg) scale(1.03); }
+  50% { transform: rotate(5deg) scale(1.05); }
+  75% { transform: rotate(-3deg) scale(1.02); }
+}
+
+@keyframes invalid-discard {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+@keyframes sparkle-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -60px))) scale(1.4);
+  }
+}
+
+@keyframes puff-fade {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -85%) scale(2.1);
+  }
+}
+
+@keyframes reveal-elixir {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Media Queries (Mobile-First: 640px, 768px, 1024px, 1280px)
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .ingredient-shelf {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .codice-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .alchemy-warning {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    border-top: none;
+    padding-top: 0;
+    gap: 0.25rem;
+  }
+
+  .hero-ornament {
+    width: 210px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .herbario-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .herbario-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .workbench {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .codice-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .herbario-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Accesibilidad: Movimiento reducido y Modo Oscuro
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #231C18;
+    --color-bg-alt: #2E2520;
+    --color-surface: #362C26;
+    --color-text: #FAF5E8;
+    --color-text-muted: #D8CBB8;
+    --color-border: #52443B;
+    --color-warning-bg: #3D211B;
+    --color-warning-border: #FF8300;
+  }
+
+  .site-header {
+    background-color: rgba(35, 28, 24, 0.95);
+  }
+
+  .hero {
+    background: linear-gradient(180deg, #2E2520 0%, #231C18 100%);
+  }
+
+  .plant-img-wrap,
+  .shelf-item img,
+  .mortar-figure img,
+  .mortar-slot.filled img,
+  .about-frame img {
+    background-color: #FAF5E8;
+    border-radius: var(--radius-sm);
+    mix-blend-mode: normal;
+  }
+
+  .warning-content h3,
+  .remedy-disclaimer {
+    color: #FFB200;
+  }
+
+  .remedy-card {
+    background: #362C26;
+  }
+
+  .shelf-item.selected {
+    background-color: #263E4D;
+  }
+}

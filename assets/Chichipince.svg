@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0" in="noise" result="softNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="#FFFFFF"/>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M195 355 C192 280 200 220 202 150" fill="none" stroke="#A65E46" stroke-width="7"/>
+    <!-- Hojas verticiladas -->
+    <path d="M196 270 C145 260 112 232 104 202 C142 204 176 226 196 254 Z" fill="#7FA335" stroke="#3D510C" stroke-width="4"/>
+    <path d="M198 262 C250 250 284 222 292 192 C254 195 220 218 198 246 Z" fill="#85AB36" stroke="#3D510C" stroke-width="4"/>
+    <!-- Flores tubulares rojo coral -->
+    <g stroke="#9D2504" stroke-width="3.5">
+      <path d="M202 162 L162 110 L176 102 L208 154 Z" fill="#FE5400"/>
+      <path d="M202 156 L195 88 L211 88 L210 156 Z" fill="#FF6D00"/>
+      <path d="M206 160 L242 106 L255 115 L212 164 Z" fill="#FE5400"/>
+      <path d="M196 166 L142 138 L150 124 L200 158 Z" fill="#FF8300"/>
+      <path d="M208 166 L260 140 L252 126 L204 158 Z" fill="#FF8300"/>
+      <circle cx="168" cy="104" r="5" fill="#FFCE00"/>
+      <circle cx="203" cy="86" r="5" fill="#FFCE00"/>
+      <circle cx="249" cy="109" r="5" fill="#FFCE00"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0" in="noise" result="softNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="#FFFFFF"/>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 355 L200 105" fill="none" stroke="#568029" stroke-width="7"/>
+    <!-- Hojas acorazonadas aserradas -->
+    <path d="M200 280 C145 275 110 245 102 205 L120 205 L125 190 L144 195 L154 180 L175 192 L200 225 Z" fill="#709734" stroke="#3D510C" stroke-width="4"/>
+    <path d="M200 280 C255 275 290 245 298 205 L280 205 L275 190 L256 195 L246 180 L225 192 L200 225 Z" fill="#85AB36" stroke="#3D510C" stroke-width="4"/>
+    <path d="M200 185 C160 180 135 156 130 125 L146 126 L154 112 L172 120 L185 108 L200 142 Z" fill="#85AB36" stroke="#3D510C" stroke-width="4"/>
+    <path d="M200 185 C240 180 265 156 270 125 L254 126 L246 112 L228 120 L215 108 L200 142 Z" fill="#A1C694" stroke="#3D510C" stroke-width="4"/>
+    <!-- Tricomas finos -->
+    <g stroke="#697259" stroke-width="2">
+      <path d="M196 310 l-10 -6 M204 295 l10 -6 M196 245 l-10 -6 M204 210 l10 -6"/>
+    </g>
+  </g>
+</svg>

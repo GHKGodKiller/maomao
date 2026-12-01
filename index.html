@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Boticaria mesoamericana interactiva: explora 18 plantas medicinales prehispánicas, sus propiedades en náhuatl y experimenta combinaciones en el minijuego del molcajete."
+    />
+    <title>Xochitlalli — Boticaria Prehispánica y Herbario Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Navegación principal">
+        <a href="#hero" class="brand">
+          <span class="brand-emblem" aria-hidden="true">✿</span>
+          <span class="brand-text">
+            <span class="brand-script">La Boticaria</span>
+            <span class="brand-title">Xochitlalli</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Abrir menú"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <ul id="nav-menu" class="nav-links">
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#features">Pilares</a></li>
+          <li><a href="#herbario">Herbario</a></li>
+          <li><a href="#molcajete">Molcajete</a></li>
+          <li><a href="#sinergias">Sinergias</a></li>
+          <li><a href="#about">Historia</a></li>
+          <li><a href="#contact">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. HERO DIEGÉTICO -->
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="hero-ornament hero-ornament-tl" aria-hidden="true">
+          <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 180 C45 120, 85 95, 160 55" stroke="#576B20" stroke-width="4" stroke-linecap="round"/>
+            <path d="M60 115 C35 80, 50 50, 82 62 C90 85, 76 105, 60 115 Z" fill="#85AB36" stroke="#3D510C" stroke-width="2"/>
+            <path d="M105 84 C112 45, 145 36, 152 68 C138 86, 120 90, 105 84 Z" fill="#A1C694" stroke="#3E685E" stroke-width="2"/>
+            <circle cx="168" cy="52" r="24" fill="#FF9C00" stroke="#AF4005" stroke-width="2.5"/>
+            <circle cx="160" cy="44" r="7" fill="#FFCE00" opacity="0.6"/>
+            <circle cx="96" cy="140" r="10" fill="#FDF7E0" stroke="#A16B2B" stroke-width="2"/>
+            <circle cx="112" cy="134" r="9" fill="#FFF3CE" stroke="#A16B2B" stroke-width="2"/>
+            <circle cx="104" cy="150" r="9" fill="#FDF7E0" stroke="#A16B2B" stroke-width="2"/>
+            <circle cx="104" cy="141" r="4" fill="#FFAE02"/>
+          </svg>
+        </div>
+
+        <div class="hero-ornament hero-ornament-br" aria-hidden="true">
+          <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M208 20 C165 80, 125 110, 50 148" stroke="#576B20" stroke-width="4" stroke-linecap="round"/>
+            <path d="M148 88 C178 106, 174 140, 138 134 C128 115, 134 98, 148 88 Z" fill="#85AB36" stroke="#3D510C" stroke-width="2"/>
+            <path d="M98 122 C88 158, 56 160, 52 128 C68 112, 84 114, 98 122 Z" fill="#A1C694" stroke="#3E685E" stroke-width="2"/>
+            <circle cx="48" cy="150" r="22" fill="#FF8300" stroke="#9D2504" stroke-width="2.5"/>
+            <circle cx="42" cy="143" r="6" fill="#FFCE00" opacity="0.55"/>
+            <circle cx="122" cy="58" r="10" fill="#FDF7E0" stroke="#A16B2B" stroke-width="2"/>
+            <circle cx="137" cy="64" r="9" fill="#FFF3CE" stroke="#A16B2B" stroke-width="2"/>
+            <circle cx="127" cy="73" r="9" fill="#FDF7E0" stroke="#A16B2B" stroke-width="2"/>
+            <circle cx="128" cy="65" r="4" fill="#FFAE02"/>
+          </svg>
+        </div>
+
+        <div class="container hero-inner">
+          <div class="apothecary-plaque">
+            <span class="plaque-script">La Boticaria</span>
+            <h1 id="hero-title" class="plaque-title">XOCHITLALLI</h1>
+            <p class="plaque-subtitle">HERBOLARIA PREHISPÁNICA &amp; TALLER DE MOLCAJETE</p>
+            <span class="plaque-year">TRADICIÓN MESOAMERICANA · EDICIÓN PERMANENTE</span>
+          </div>
+
+          <p class="hero-lead">
+            Un rincón sereno y colorido donde el conocimiento botánico ancestral cobra vida.
+            Explora 18 plantas medicinales, descubre sus propiedades en náhuatl y prepara
+            remedios tradicionales en el molcajete, a tu propio ritmo y sin depender de servidores.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#herbario" class="cta-button">Explorar el Herbario</a>
+            <a href="#molcajete" class="cta-button cta-secondary">Ir al Molcajete</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PILARES DE LA BOTICARIA -->
+      <section id="features" class="section container" aria-labelledby="features-title">
+        <div class="section-header">
+          <span class="section-kicker">Propuesta del Taller</span>
+          <h2 id="features-title">Pilares de la Boticaria</h2>
+          <p class="section-intro">
+            Pensada para sesiones tranquilas, curiosidad botánica y disfrute visual.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="feature-badge" aria-hidden="true">🌿</div>
+            <h3>Herbolaria Ancestral</h3>
+            <p>
+              Compendio ilustrado de 18 especies mesoamericanas organizadas por su
+              función terapéutica, con nomenclatura náhuatl, nombre científico y rol tradicional.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-badge" aria-hidden="true">🪨</div>
+            <h3>Sinergias en Molcajete</h3>
+            <p>
+              Combina bases estabilizadoras y plantas activas en la piedra volcánica.
+              Descubre fórmulas seguras y observa cómo reaccionan los ingredientes.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-badge" aria-hidden="true">📜</div>
+            <h3>Cozy y Permanente</h3>
+            <p>
+              Estética cálida de pergamino y acuarela que funciona 100% en tu navegador,
+              sin cuentas, sin tiempos límite y sin servidores que puedan cerrar.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. HERBARIO DIGITAL (18 PLANTAS) -->
+      <section id="herbario" class="section section-alt" aria-labelledby="herbario-title">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Códice Botánico</span>
+            <h2 id="herbario-title">Herbario Medicinal</h2>
+            <p class="section-intro">
+              Filtra por categoría terapéutica para conocer cada planta o envíala directo al molcajete.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrar plantas por categoría terapéutica">
+            <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">
+              Todas (18)
+            </button>
+            <button type="button" class="filter-btn" data-category="bases" aria-pressed="false">
+              Bases y Catalizadores
+            </button>
+            <button type="button" class="filter-btn" data-category="traumatismos" aria-pressed="false">
+              Traumatismos y Piel
+            </button>
+            <button type="button" class="filter-btn" data-category="respiratorio" aria-pressed="false">
+              Respiratorio y Purificación
+            </button>
+            <button type="button" class="filter-btn" data-category="digestivo" aria-pressed="false">
+              Digestivo y Fiebre
+            </button>
+            <button type="button" class="filter-btn" data-category="nervioso" aria-pressed="false">
+              Nervioso y Vitalidad
+            </button>
+          </div>
+
+          <div id="herbario-grid" class="herbario-grid" aria-live="polite">
+            <!-- Renderizado dinámico accesible desde main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MINIJUEGO DIEGÉTICO DEL MOLCAJETE -->
+      <section id="molcajete" class="section container" aria-labelledby="molcajete-title">
+        <div class="section-header">
+          <span class="section-kicker">Taller de Molienda</span>
+          <h2 id="molcajete-title">El Molcajete de Sinergias</h2>
+          <p class="section-intro">
+            Elige entre 2 y 3 plantas del estante para molerlas juntas. Si forman una sinergia válida,
+            brillarán los destellos y revelarás el preparado final.
+          </p>
+        </div>
+
+        <!-- ENORME ADVERTENCIA DIEGÉTICA -->
+        <aside class="alchemy-warning" aria-label="Advertencia importante sobre sinergias ficticias">
+          <div class="warning-seal" aria-hidden="true">⚠️</div>
+          <div class="warning-content">
+            <h3>ADVERTENCIA IMPORTANTE: FÓRMULAS LÚDICAS Y SINERGIAS FICTICIAS</h3>
+            <p>
+              Las combinaciones del molcajete incluyen tanto referencias tradicionales como
+              <strong>sinergias ficticias diseñadas exclusivamente para la mecánica del juego</strong>.
+              Ninguna mezcla, dosis o preparado mostrado aquí constituye consejo médico ni debe
+              prepararse, ingerirse o aplicarse en la vida real. Plantas como el
+              <em>Toloache</em> (<code>Datura stramonium</code>) y el <em>Epazotl</em> en exceso
+              pueden ser altamente tóxicas.
+            </p>
+          </div>
+        </aside>
+
+        <div class="workbench">
+          <!-- Estante de ingredientes -->
+          <div class="shelf-panel">
+            <h3 class="panel-title">Estante de Plantas</h3>
+            <p class="panel-hint">Haz clic o arrastra una planta hacia el molcajete (máx. 3):</p>
+            <div id="ingredient-shelf" class="ingredient-shelf" role="list">
+              <!-- Botones de plantas generados por main.js -->
+            </div>
+          </div>
+
+          <!-- Mesa central del molcajete -->
+          <div class="mortar-panel">
+            <h3 class="panel-title">Mesa de Molienda</h3>
+
+            <div
+              id="mortar-dropzone"
+              class="mortar-stage"
+              aria-label="Cuenco del molcajete para combinar plantas"
+            >
+              <div class="sparkle-layer" id="sparkle-layer" aria-hidden="true"></div>
+              <div class="discard-layer" id="discard-layer" aria-hidden="true"></div>
+
+              <figure class="mortar-figure">
+                <img
+                  src="assets/Molcajete.svg"
+                  alt="Molcajete prehispánico de piedra volcánica con su tejolote"
+                  width="260"
+                  height="260"
+                />
+              </figure>
+
+              <div class="mortar-slots" aria-label="Ingredientes actualmente en el molcajete">
+                <div class="mortar-slot" data-slot="0">Ranura 1</div>
+                <div class="mortar-slot" data-slot="1">Ranura 2</div>
+                <div class="mortar-slot" data-slot="2">Ranura 3</div>
+              </div>
+            </div>
+
+            <div class="mortar-controls">
+              <button type="button" id="btn-grind" class="cta-button" disabled>
+                Moler y Combinar
+              </button>
+              <button type="button" id="btn-clear-mortar" class="btn-outline" disabled>
+                Vaciar Molcajete
+              </button>
+            </div>
+
+            <div id="mortar-feedback" class="mortar-feedback" role="status" aria-live="polite">
+              Selecciona al menos 2 plantas del estante para comenzar a moler.
+            </div>
+
+            <!-- Tarjetón del Preparado Final -->
+            <article id="remedy-result" class="remedy-card hidden" aria-live="polite">
+              <!-- Contenido dinámico del preparado final -->
+            </article>
+          </div>
+        </div>
+
+        <!-- Códice de preparados descubiertos -->
+        <div class="codice-section">
+          <div class="codice-header">
+            <h3>Códice de Preparados Descubiertos</h3>
+            <span id="codice-progress" class="codice-counter">0 / 11 descubiertos</span>
+          </div>
+          <div id="codice-grid" class="codice-grid">
+            <!-- Tarjetas desbloqueadas o siluetas por descubrir -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GUÍA RÁPIDA DE SINERGIAS -->
+      <section id="sinergias" class="section section-alt" aria-labelledby="sinergias-title">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Referencia Rápida</span>
+            <h2 id="sinergias-title">Guía de Sinergias</h2>
+            <p class="section-intro">
+              Consulta la relación entre plantas base y activas para tus prácticas en el molcajete
+              (recuerda que las fórmulas marcadas como ficticias son exclusivas del minijuego).
+            </p>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="synergy-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tipo de Preparado</th>
+                  <th scope="col">Base / Catalizador</th>
+                  <th scope="col">Planta Activa</th>
+                  <th scope="col">Efecto en la Boticaria</th>
+                  <th scope="col">Origen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cataplasma Curativa</strong></td>
+                  <td>Metl (Maguey)</td>
+                  <td>Acahual + Tepezcohuite</td>
+                  <td>Cierre rápido de heridas y traumatismos</td>
+                  <td><span class="origin-tag">Guía Base</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Ungüento Refrescante</strong></td>
+                  <td>Nopalli (Nopal)</td>
+                  <td>Chichipince</td>
+                  <td>Alivio de quemaduras e infecciones en piel</td>
+                  <td><span class="origin-tag">Guía Base</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Infusión Purificadora</strong></td>
+                  <td>Cempoalxóchitl</td>
+                  <td>Tzompotonic</td>
+                  <td>Limpieza respiratoria sin irritación</td>
+                  <td><span class="origin-tag">Guía Base</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Brebaje Vigorizante</strong></td>
+                  <td>Cacahuatl + Chían</td>
+                  <td>Tlilxóchitl + Yoloxóchitl</td>
+                  <td>Recuperación de energía y calma cardíaca</td>
+                  <td><span class="origin-tag">Guía Base</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Fórmula de Dosis Controlada</strong></td>
+                  <td>Cempoalxóchitl</td>
+                  <td>Toloache <em>(dosis mínima)</em></td>
+                  <td>Alivio de dolor intenso sin toxicidad</td>
+                  <td><span class="origin-tag">Guía Base</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Sahumerio Despejante</strong></td>
+                  <td>Tzompotonic</td>
+                  <td>Copalli</td>
+                  <td>Despeje aromático de vías aéreas</td>
+                  <td><span class="origin-tag origin-fiction">Sinergia Ficticia</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Tónico Estomacal Suave</strong></td>
+                  <td>Tlilxóchitl</td>
+                  <td>Iztauhyatl</td>
+                  <td>Armoniza el amargor digestivo</td>
+                  <td><span class="origin-tag origin-fiction">Sinergia Ficticia</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Elixir Antiparasitario</strong></td>
+                  <td>Chían</td>
+                  <td>Epazotl</td>
+                  <td>Limpieza intestinal con mucosa protegida</td>
+                  <td><span class="origin-tag origin-fiction">Sinergia Ficticia</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Bálsamo Circulatorio</strong></td>
+                  <td>Metl</td>
+                  <td>Chichicaztli</td>
+                  <td>Reactivación periférica sin irritación severa</td>
+                  <td><span class="origin-tag origin-fiction">Sinergia Ficticia</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Infusión del Corazón Sereno</strong></td>
+                  <td>Yoloxóchitl</td>
+                  <td>Coanenepilli</td>
+                  <td>Calma nerviosa y estabilización del pulso</td>
+                  <td><span class="origin-tag origin-fiction">Sinergia Ficticia</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Protector Gástrico de Mucosa</strong></td>
+                  <td>Nopalli</td>
+                  <td>Tlalchichinole</td>
+                  <td>Alivio hidratante de irritación gástrica</td>
+                  <td><span class="origin-tag origin-fiction">Sinergia Ficticia</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ACERCA DEL PROYECTO -->
+      <section id="about" class="section container" aria-labelledby="about-title">
+        <div class="about-grid">
+          <div class="about-visual">
+            <figure class="about-frame">
+              <img
+                src="assets/Cempoalxochitl.png"
+                alt="Ilustración botánica de Cempoalxóchitl con pétalos naranjas ondulados y hojas oliva"
+                loading="lazy"
+                width="420"
+                height="420"
+              />
+              <figcaption>
+                Lámina del Cempoalxóchitl: base estabilizadora de la boticaria.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="about-content">
+            <span class="section-kicker">Folklore y Permanencia</span>
+            <h2 id="about-title">Acerca del Proyecto</h2>
+            <p>
+              <strong>Xochitlalli</strong> nace como un homenaje al saber herbolario mesoamericano,
+              combinando ilustración botánica cálida, nomenclatura en náhuatl y mecánicas de juego
+              tranquilas (*cozy*) accesibles desde cualquier navegador.
+            </p>
+            <p>
+              Diseñado bajo el principio de <strong>permanencia digital</strong>: no requiere
+              tarjetas gráficas dedicadas, cuentas de usuario ni servidores externos que puedan
+              desaparecer. Todo el herbario y el progreso de tu códice viven localmente contigo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CONTACTO -->
+      <section id="contact" class="section section-alt" aria-labelledby="contact-title">
+        <div class="container contact-container">
+          <div class="section-header">
+            <span class="section-kicker">Comunidad</span>
+            <h2 id="contact-title">Envía una Nota a la Boticaria</h2>
+            <p class="section-intro">
+              ¿Tienes sugerencias de folklore, comentarios de accesibilidad o ideas para nuevas láminas?
+            </p>
+          </div>
+
+          <form id="contact-form" class="contact-form" action="#" method="POST" novalidate>
+            <div class="form-group">
+              <label for="name">Nombre</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                minlength="2"
+                maxlength="100"
+                placeholder="Ej. Lía Morales"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="tu@correo.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensaje</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                minlength="10"
+                placeholder="Cuéntanos qué planta o historia te gustaría ver..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="cta-button">Enviar Nota</button>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-title">Xochitlalli — Boticaria Mesoamericana</p>
+          <p class="footer-note">
+            &copy; 2026 Proyecto educativo y lúdico de herbolaria prehispánica. Contenido ilustrativo; no sustituye atención médica profesional.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#herbario">Herbario</a></li>
+          <li><a href="#molcajete">Molcajete</a></li>
+          <li><a href="#sinergias">Sinergias</a></li>
+          <li><a href="#contact">Contacto</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>

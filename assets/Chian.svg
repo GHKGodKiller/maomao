@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0" in="noise" result="softNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="#FFFFFF"/>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 355 C198 280 202 210 200 85" fill="none" stroke="#576B20" stroke-width="7"/>
+    <!-- Hojas -->
+    <path d="M200 285 C155 272 120 240 112 205 C148 212 182 238 200 265 Z" fill="#709734" stroke="#3D510C" stroke-width="4"/>
+    <path d="M200 255 C245 242 280 212 288 178 C252 184 218 210 200 238 Z" fill="#85AB36" stroke="#3D510C" stroke-width="4"/>
+    <!-- Espiga floral azul añil -->
+    <g stroke="#294D63" stroke-width="3">
+      <ellipse cx="200" cy="145" rx="22" ry="15" fill="#3B6E8C"/>
+      <ellipse cx="200" cy="120" rx="20" ry="14" fill="#5A8F9E"/>
+      <ellipse cx="200" cy="98" rx="16" ry="12" fill="#3B6E8C"/>
+      <ellipse cx="200" cy="78" rx="12" ry="10" fill="#5A8F9E"/>
+      <circle cx="182" cy="142" r="7" fill="#5A8F9E"/>
+      <circle cx="218" cy="142" r="7" fill="#5A8F9E"/>
+      <circle cx="184" cy="118" r="6" fill="#3B6E8C"/>
+      <circle cx="216" cy="118" r="6" fill="#3B6E8C"/>
+    </g>
+    <!-- Semillas en base -->
+    <g fill="#6E5D4F" stroke="#3B2F28" stroke-width="2">
+      <ellipse cx="165" cy="346" rx="7" ry="4.5" transform="rotate(-20 165 346)"/>
+      <ellipse cx="180" cy="352" rx="7" ry="4.5" transform="rotate(15 180 352)"/>
+      <ellipse cx="222" cy="350" rx="7" ry="4.5" transform="rotate(-10 222 350)"/>
+      <ellipse cx="236" cy="343" rx="6.5" ry="4" transform="rotate(25 236 343)"/>
+    </g>
+  </g>
+</svg>
